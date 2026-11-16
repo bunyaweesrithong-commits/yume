@@ -8,6 +8,8 @@ const warningZones = {
     icon: "🔞",
     title: "Adult Zone",
     text: "This section may contain mature content.",
+    // อัลบั้มเครดิตนักวาดของหมวดนี้ (แสดงแทนลิงก์ปกติตอนอยู่ในหมวดนี้)
+    album: "https://www.facebook.com/media/set/?set=a.4640718629528866&type=3",
   },
   sims4: {
     icon: "🔞",
@@ -106,13 +108,23 @@ function Gallery() {
           📌 หมายเหตุ: เครดิตนักวาดดูได้ที่อัลบั้ม Facebook
           เนื่องจากรูปเยอะมาก ไม่สามารถใส่เครดิตแยกทีละรูปได้
           <br />
-          <a
-            href="https://www.facebook.com/media/set/?set=a.4571749323092464&type=3"
-            target="_blank"
-            rel="noopener"
-          >
-            ดูเครดิตนักวาดในอัลบั้ม Facebook →
-          </a>
+          {warningZones[activeFilter]?.album ? (
+            <a
+              href={warningZones[activeFilter].album}
+              target="_blank"
+              rel="noopener"
+            >
+              🔞 ดูเครดิตนักวาดในอัลบั้ม Facebook (R18+) →
+            </a>
+          ) : (
+            <a
+              href="https://www.facebook.com/media/set/?set=a.4571749323092464&type=3"
+              target="_blank"
+              rel="noopener"
+            >
+              ดูเครดิตนักวาดในอัลบั้ม Facebook →
+            </a>
+          )}
         </p>
 
       </header>

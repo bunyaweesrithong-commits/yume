@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OC Ranking — Shiyo Mabaru</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+  <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/styles/Ranking.css">
+</head>
+
+<body>
+
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+
+  <div class="nav-01">
+
+    <input type="checkbox" id="nav-01-toggle">
+
+    <div class="nav-01__bar">
+
+      <a href="/" class="nav-01__logo">
+        <div class="nav-01__logo-icon">✦</div>
+        OC Ranking
+      </a>
+
+      <ul class="nav-01__links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About Me</a></li>
+        <li><a href="/yume.html">About My Yume</a></li>
+        <li><a href="/oc.html">My OC</a></li>
+        <li><a href="/ranking.html" class="is-active">OC Ranking</a></li>
+        <li><a href="/gallery.html">Gallery</a></li>
+      </ul>
+
+      <div class="nav-01__actions">
+        <a href="/about.html#contact" class="nav-01__btn nav-01__btn--primary">
+          Contact
+        </a>
+      </div>
+
+      <label for="nav-01-toggle" class="nav-01__hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+    </div>
+
+    <div class="nav-01__mobile">
+      <a href="/">Home</a>
+      <a href="/about.html">About Me</a>
+      <a href="/yume.html">About My Yume</a>
+      <a href="/oc.html">My OC</a>
+      <a href="/ranking.html">OC Ranking</a>
+      <a href="/gallery.html">Gallery</a>
+      <div class="nav-01__mobile-actions">
+        <a href="/about.html#contact" class="nav-01__btn nav-01__btn--primary">
+          Contact
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       OC / MAS RANKING
+       วิธีแก้: เปลี่ยน src รูป (ใส่ไฟล์ไว้ใน public/oc/), ชื่อ และคำโปรยสั้นๆ
+       ถ้ายังไม่มีรูป ให้ใช้ <span class="rank-avatar__initial">ตัวอักษร</span> แทน <img>
+  ========================== -->
+
+  <main class="rank-page">
+
+    <header class="rank-header">
+      <p class="section-label">OC / MAS IN THIS HOUSE</p>
+      <h1>My Favorite Kids</h1>
+      <p class="rank-header-intro">
+        ลูกๆ OC / Mascot ในบ้านนี้ เรียงตามความชอบของเจ้าของบ้าน ♡
+      </p>
+    </header>
+
+
+    <!-- ===== TOP 3 (ลำดับใน HTML: อันดับ 2, อันดับ 1, อันดับ 3) ===== -->
+
+    <section class="podium" aria-label="Top 3">
+
+      <!-- อันดับ 2 (ซ้าย) -->
+      <article class="podium__spot podium__spot--2">
+        <div class="podium__crown" aria-hidden="true">♛</div>
+        <div class="rank-avatar">
+          <img src="/oc/iden-ranking.jpg" alt="Iden (Identity)">
+        </div>
+        <h2 class="podium__name">Iden (Identity)</h2>
+        <p class="podium__meta">Age 20 · 8 Mar · M</p>
+        <p class="podium__desc">ปัจจุบันเล่นใน yume Code Vein</p>
+        <details class="podium__more">
+          <summary>อ่านเพิ่ม</summary>
+          <p>Universe: OC × OC / OC × Canon [Code Vein, MHA แต่เลิกแล้ว ตอนแรกคู่กับฮอว์ค]</p>
+          <p>เคยงอกมาเป็นเพื่อนชิโยะ แนวเพื่อนสนิทคิดไม่ซื่อ แล้วก็ยกเลิกไป เคยจับคู่กับฮอว์ค MHA แล้วก็เลิกไปเหมือนกัน 555</p>
+        </details>
+        <a class="podium__link" href="https://www.facebook.com/media/set/?set=a.5141509422783115&amp;type=3" target="_blank" rel="noopener">ดูอัลบั้มของ Iden ↗</a>
+      </article>
+
+      <!-- อันดับ 1 (ตรงกลาง) -->
+      <article class="podium__spot podium__spot--1">
+        <div class="podium__crown" aria-hidden="true">♛</div>
+        <div class="rank-avatar">
+          <img src="/oc/shiyo-ranking.jpg" alt="Shiyo Mabaru">
+        </div>
+        <h2 class="podium__name">Shiyo Mabaru</h2>
+        <p class="podium__desc">เป็นลูก Mascot คู่กับ โทมูระ กับ ดาบิ ใน MHA</p>
+        <a class="podium__link" href="https://www.facebook.com/media/set/?set=a.4596946767239386&amp;type=3" target="_blank" rel="noopener">ดูอัลบั้มของชิโยะ ↗</a>
+      </article>
+
+      <!-- อันดับ 3 (ขวา) -->
+      <article class="podium__spot podium__spot--3">
+        <div class="podium__crown" aria-hidden="true">♛</div>
+        <div class="rank-avatar">
+          <img src="/oc/shou-ranking.jpg" alt="Shoaku (Shou)">
+        </div>
+        <h2 class="podium__name">Shoaku (Shou)</h2>
+        <p class="podium__meta">Age 23 · 1 Oct · M</p>
+        <p class="podium__desc">จิ้งจอกเจ้าเล่ห์ยิ้มเก่ง ดูเข้ากับทุกคน ไม่มีศัตรู แต่นั่นเป็นแค่เบื้องหน้า</p>
+        <details class="podium__more">
+          <summary>อ่านเพิ่ม</summary>
+          <p>Universe: OC × OC / OC × Canon [MHA แต่ไม่ active คู่กับโทกะ]</p>
+          <p>เคยงอกให้เป็นพี่ชาย (ไม่แท้) ของชิโยะ แล้วติดนางมากๆ แต่ยกเลิกไป</p>
+          <p>ล่าสุดคู่กับโทกะ MHA โดยเขาเป็นฆาตกรผู้ชื่นชอบอวัยวะมนุษย์</p>
+        </details>
+      </article>
+
+    </section>
+
+
+    <!-- ===== อันดับอื่นๆ (คัดลอก <li> เพิ่มได้เรื่อยๆ) ===== -->
+
+    <section class="rank-rest">
+
+      <h2 class="rank-rest__title">อันดับอื่นๆ</h2>
+
+      <ol class="rank-list">
+
+        <li class="rank-item">
+          <span class="rank-item__no">4</span>
+          <div class="rank-avatar rank-avatar--sm">
+            <img src="/oc/eve-ranking.jpg" alt="Eve">
+          </div>
+          <div class="rank-item__text">
+            <h3>Eve <span class="rank-item__sub">(Vampire)</span></h3>
+            <small>Age 200+ (เลิกนับแล้ว) · 24 Jun · ~165 cm · F · Universe: OC × OC</small>
+            <details class="rank-item__more">
+              <summary>อ่านเพิ่ม</summary>
+              <p>ทำตามใจตัวเองและสัญชาตญาณของตัวเอง หาเรื่องสนุกๆ ทำ ไม่ชอบชอบคนอื่นหากไม่ได้รับสิ่งกลับมา บางทีก็ชอบดูชีวิตคนอื่นหากคนนั้นน่าสนใจ ไม่ได้สนิทกับใครเป็นพิเศษ ชอบออกไปข้างนอกมากกว่าอยู่ในบ้านตัวเอง</p>
+              <p>งอกมาเพราะอยากให้เหมือนชิโยะ แต่นิสัยต่างกันแบบคนละขั้ว 5555 เคยให้คู่กับดาบิ แต่เลิกแล้ว</p>
+            </details>
+          </div>
+        </li>
+
+        <li class="rank-item">
+          <span class="rank-item__no">5</span>
+          <div class="rank-avatar rank-avatar--sm">
+            <img src="/oc/ao-ranking.jpg" alt="Ao">
+          </div>
+          <div class="rank-item__text">
+            <h3>Ao <span class="rank-item__sub">(INFP)</span></h3>
+            <small>Age 19 · 27 Mar · 174/54 · M · Universe: OC × OC</small>
+            <details class="rank-item__more">
+              <summary>อ่านเพิ่ม</summary>
+              <p>ไม่ชอบโลกภายนอกเฉยๆ หากจำเป็นต้องออกก็ออกได้ บุคลิกเงียบๆ แต่ก็เป็นมิตร เป็นคนรักความถูกต้อง แต่รับมือกับคนที่อารมณ์ร้อนหรืออารมณ์ลบไม่ค่อยไหว เป็นคนไม่สู้คน</p>
+              <p>ส่วนใหญ่ใช้ชีวิตอยู่กับคอม และหากจดจ่อกับอะไรจะลืมรอบๆ ข้างบ่อยๆ</p>
+            </details>
+          </div>
+        </li>
+
+      </ol>
+
+      <a class="rank-more-link" href="https://www.facebook.com/media/set/?set=a.4770305536570174&amp;type=3" target="_blank" rel="noopener">
+        คนอื่นๆ ตามได้ในอัลบั้มนี้ ↗
+      </a>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="/src/snowflakes.js"></script>
+</body>
+</html>

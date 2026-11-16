@@ -10,6 +10,7 @@ export default defineConfig({
         yume: resolve(__dirname, "yume.html"),
         oc: resolve(__dirname, "oc.html"),
         gallery: resolve(__dirname, "gallery.html"),
+        ranking: resolve(__dirname, "ranking.html"),
       },
     },
   },
