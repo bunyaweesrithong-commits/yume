@@ -1,0 +1,421 @@
+/* =========================================================
+   theme.css — "Midnight Watercolor"
+   ดาว / galaxy / ดาวตก / สีน้ำ / zodiac
+   วางที่ src/theme.css แล้ว <link> เป็นตัวสุดท้ายใน <head> ทุกหน้า
+   ทุก selector ขึ้นต้นด้วย "body" เพื่อให้ชนะ CSS เดิมไม่ว่าลำดับโหลดจะเป็นยังไง
+   ไม่มี JS / ไม่มี backdrop-filter / เอฟเฟกต์ที่ขยับใช้แค่ opacity + transform
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+Thai:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+/* ---------- 1. จานสี ---------- */
+:root {
+  --font-body: "Plus Jakarta Sans", "Noto Sans Thai", Tahoma, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-title: "Cinzel", "Times New Roman", serif;   /* ใช้เฉพาะชื่อหน้าใหญ่ ๆ */
+
+  --night-0: #070b1f;
+  --night-1: #0d1537;
+  --violet: #6d4fc2;
+  --teal: #2a8fa8;
+  --pink: #c06bb0;
+  --gold: #f3d58a;
+  --lilac: #c4b5fd;
+
+  --text: #eef0ff;
+  --muted: rgba(238, 240, 255, 0.74);
+  --faint: rgba(238, 240, 255, 0.52);
+  --card-border: rgba(196, 181, 253, 0.26);
+
+  /* พื้นการ์ดแบบ "คราบสีน้ำ" = ไล่สีซ้อนกัน (นิ่ง ไม่กินแรง) */
+  --card-bg:
+    radial-gradient(120% 90% at 0% 0%, rgba(109, 79, 194, 0.38), transparent 55%),
+    radial-gradient(100% 80% at 100% 100%, rgba(42, 143, 168, 0.26), transparent 60%),
+    linear-gradient(160deg, #151c52, #0e1438);
+  --card-shadow: 0 10px 30px rgba(3, 5, 20, 0.45);
+
+  --pill-bg: rgba(109, 79, 194, 0.24);
+  --pill-border: rgba(196, 181, 253, 0.3);
+
+  --grad-title: linear-gradient(135deg, #ffffff, #c4b5fd 55%, #f3d58a);
+  --grad-btn: linear-gradient(135deg, #6d4fc2, #2a8fa8);
+}
+
+/* ---------- 1.5 ฟอนต์: sans ทั้งไทยและอังกฤษ ---------- */
+html body,
+body .nav-01 { font-family: var(--font-body); }
+body button, body input, body textarea, body select { font-family: inherit; }
+
+/* ---------- 2. พื้นหลังกาแล็กซี่ + ทุ่งดาว ---------- */
+html body {
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 15% 8%, rgba(109, 79, 194, 0.5), transparent 45%),
+    radial-gradient(ellipse at 88% 38%, rgba(42, 143, 168, 0.32), transparent 50%),
+    radial-gradient(ellipse at 35% 98%, rgba(192, 107, 176, 0.3), transparent 50%),
+    var(--night-0);
+}
+
+/* ดาวเล็ก ๆ (กระพริบช้า ๆ ด้วย opacity อย่างเดียว) */
+html body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #f3d58a, transparent),
+    radial-gradient(1px 1px at 230px 180px, #fff, transparent),
+    radial-gradient(1px 1px at 60px 220px, #c4b5fd, transparent),
+    radial-gradient(2px 2px at 120px 20px, #fff, transparent),
+    radial-gradient(1px 1px at 190px 140px, #c4b5fd, transparent),
+    radial-gradient(1.5px 1.5px at 40px 90px, #fff, transparent);
+  background-size:
+    260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px,
+    340px 340px, 340px 340px, 340px 340px;
+  opacity: 0.85;
+  animation: night-twinkle 7s ease-in-out infinite alternate;
+}
+@keyframes night-twinkle {
+  from { opacity: 0.55; }
+  to   { opacity: 0.95; }
+}
+
+/* ดาวตก 2 ดวง (เห็นแค่ ~0.8 วิ ต่อรอบ 9–11 วิ) */
+html body::after,
+html::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  width: 160px;
+  height: 2px;
+  border-radius: 2px;
+  opacity: 0;
+  background: linear-gradient(90deg, #fff, rgba(196, 181, 253, 0.5) 40%, transparent);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+html body::after {
+  top: 7vh;
+  left: 88vw;
+  animation: shooting-star 9s linear 2s infinite;
+}
+html::after {
+  top: 16vh;
+  left: 70vw;
+  animation: shooting-star 11s linear 6.5s infinite;
+}
+@keyframes shooting-star {
+  0%   { opacity: 0; transform: rotate(-35deg) translateX(0); }
+  2%   { opacity: 1; }
+  9%   { opacity: 0; transform: rotate(-35deg) translateX(-700px); }
+  100% { opacity: 0; transform: rotate(-35deg) translateX(-700px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body::before { animation: none; }
+  html body::after, html::after { display: none; }
+}
+
+/* ---------- 3. Navbar (ไม่ใช้ backdrop-filter) ---------- */
+body .nav-01__bar {
+  background: rgba(8, 12, 36, 0.92);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--card-border);
+}
+body .nav-01__mobile {
+  background: rgba(8, 12, 36, 0.98);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body .nav-01__logo-icon,
+body .nav-01__btn--primary { background: var(--grad-btn); }
+body .nav-01__btn { text-decoration: none; }
+body .nav-01__links a:hover,
+body .nav-01__links a.is-active { color: var(--gold); }
+body .nav-01__links a.is-active::after { background: var(--gold); }
+
+/* ---------- 4. การ์ดทุกหน้า: กรมท่าคราบสีน้ำ ---------- */
+body .about-intro-card,
+body .about-card,
+body .home-card,
+body .oc-entry,
+body .yume-pair,
+body .gallery-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  color: var(--text);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body .home-card:hover,
+body .gallery-card:hover {
+  border-color: rgba(196, 181, 253, 0.55);
+  box-shadow: 0 12px 32px rgba(109, 79, 194, 0.4);
+}
+
+/* ---------- 5. หัวข้อ / ป้ายหัวข้อ / zodiac ---------- */
+body .section-label,
+body .home-label,
+body .home-yume-label,
+body .yume-label,
+body .oc-label,
+body .gallery-label {
+  color: var(--gold);
+}
+body .section-label:not(:empty)::before,
+body .home-label::before,
+body .yume-label::before,
+body .oc-label::before,
+body .gallery-label::before {
+  content: "\263E\00A0";   /* ☾ */
+}
+
+body .home-hero h1,
+body .gallery-header h1,
+body .yume-header h1,
+body .oc-header h1,
+body .rank-header h1 {
+  font-family: var(--font-title);
+  letter-spacing: 0.14em;
+  background: var(--grad-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* เส้นบางใต้ชื่อ เหมือนรูป Galaxy */
+body .home-hero h1::after {
+  content: "";
+  display: block;
+  width: min(420px, 70%);
+  height: 1px;
+  margin: 1rem auto 0;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+}
+
+/* แถบสัญลักษณ์ราศี 12 ราศี (ตัวอักษรเส้นเดียว ไม่เป็นอีโมจิสี) */
+body .home-hero::after,
+body .gallery-header::after,
+body .yume-header::after,
+body .oc-header::after,
+body .rank-header::after,
+body .about-page::before {
+  content: "\2648\FE0E\A0 \2649\FE0E\A0 \264A\FE0E\A0 \264B\FE0E\A0 \264C\FE0E\A0 \264D\FE0E\A0 \264E\FE0E\A0 \264F\FE0E\A0 \2650\FE0E\A0 \2651\FE0E\A0 \2652\FE0E\A0 \2653\FE0E\A0 ";
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 1.15rem;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: var(--lilac);
+  opacity: 0.7;
+  text-shadow: 0 0 10px rgba(196, 181, 253, 0.55);
+  margin-top: 2.2rem;
+}
+body .about-page::before { margin: 0 0 2rem; }
+body .oc-header::after,
+body .yume-header::after,
+body .gallery-header::after,
+body .rank-header::after { margin-top: 1.6rem; }
+
+/* ---------- 6. HOME ---------- */
+body .home-page { color: var(--text); }
+body .home-intro { color: var(--muted); }
+body .home-btn--primary { background: var(--grad-btn); box-shadow: 0 4px 16px rgba(42, 143, 168, 0.3); }
+body .home-btn--ghost { border-color: var(--card-border); color: var(--lilac); }
+body .home-btn--ghost:hover { background: var(--pill-bg); color: #fff; }
+body .home-guide h2 { color: var(--text); }
+body .home-card h3 { color: var(--text); }
+body .home-card p { color: var(--muted); }
+body .home-card-icon { background: var(--pill-bg); color: var(--gold); }
+body .home-card-more { color: var(--gold); }
+
+body .home-yume-inner {
+  background:
+    radial-gradient(circle at top left, rgba(53, 201, 195, 0.18), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(209, 106, 135, 0.2), transparent 45%),
+    #0e1438;
+  border: 0;
+  box-shadow: none;
+}
+body .home-yume-text { color: var(--muted); }
+body .home-yume-fandom { background: var(--pill-bg); color: var(--lilac); }
+
+/* ---------- 7. GALLERY ---------- */
+body .gallery-page { color: var(--text); }
+body .gallery-header { color: var(--lilac); }
+body .gallery-intro { color: var(--muted); opacity: 1; }
+body .gallery-filter button {
+  color: var(--lilac);
+  border-color: var(--card-border);
+  background: transparent;
+}
+body .gallery-filter button:hover {
+  background: var(--pill-bg);
+  color: #fff;
+}
+body .gallery-filter button.active {
+  background: var(--grad-btn);
+  border-color: transparent;
+  color: #fff;
+}
+body .gallery-filter button.shiyo-tomura-filter { color: #e6b8f0; }
+body .gallery-filter button.shiyo-dabi-filter { color: #9fd9f2; }
+
+body .gallery-info { background: transparent; color: var(--text); }
+body .gallery-info h3 { color: var(--text); }
+body .gallery-info p { color: var(--muted); }
+body .gallery-info span { color: var(--faint); }
+body .gallery-note {
+  background: var(--pill-bg);
+  border-color: var(--pill-border);
+  color: var(--muted);
+}
+body .gallery-note a { color: var(--gold); }
+
+/* ป้ายเตือน 18+: ตัด blur ซ้อนชั้นที่สองออก */
+body .adult-blurred::after {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(10, 8, 30, 0.55);
+}
+body .adult-warning-overlay {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(6, 8, 24, 0.88);
+}
+body .adult-warning-modal { background: var(--card-bg); border: 1px solid var(--card-border); }
+body .adult-warning-modal h2 { color: var(--text); }
+body .adult-warning-modal p { color: var(--muted); }
+body .adult-warning-small { color: var(--faint) !important; }
+body .adult-cancel { background: var(--pill-bg); color: var(--lilac); }
+body .adult-confirm { background: var(--grad-btn); }
+
+/* ---------- 8. MY OC ---------- */
+body .oc-page { color: var(--text); }
+body .oc-header-intro { color: var(--muted); }
+body .oc-entry::before { background: var(--night-0); box-shadow: 0 0 0 4px rgba(109, 79, 194, 0.3); border-color: var(--gold); }
+body .oc-entry--quirk { box-shadow: 0 8px 28px rgba(192, 107, 176, 0.3); }
+body .oc-entry-content h2 { color: var(--text); }
+body .oc-sub { color: var(--faint); }
+body .oc-text p { color: var(--muted); }
+body .oc-credit { color: var(--faint); }
+body .oc-credit a { color: var(--gold); }
+body .oc-ver { background: var(--grad-btn); }
+body .oc-story::after {
+  background:
+    radial-gradient(circle at top left, rgba(109, 79, 194, 0.3), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(42, 143, 168, 0.22), transparent 45%),
+    #0e1438;
+}
+body .oc-story h2 { color: var(--text); }
+body .oc-story-text p { color: var(--muted); }
+
+/* ---------- 9. ABOUT MY YUME ---------- */
+body .yume-page { color: var(--text); }
+body .yume-header-intro { color: var(--muted); }
+body .yume-pair-fandom { background: var(--pill-bg); color: var(--lilac); }
+body .yume-pair-text h3 { color: var(--text); }
+body .yume-pair-text p { color: var(--muted); }
+body .yume-pair-credit { color: var(--faint); }
+
+/* ---------- 10. ABOUT ME / RANKING (เดิมเป็นโทนมืดอยู่แล้ว ปรับสีเน้น) ---------- */
+body .about-intro-card h1 span {
+  background: var(--grad-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+body .card-icon,
+body .profile-list li span { color: var(--gold); }
+body .about-card p,
+body .about-intro-text { color: var(--muted); }
+body .character-tags span,
+body .yume-status { background: var(--pill-bg); border-color: var(--pill-border); color: var(--lilac); }
+body .pin-posts a,
+body .text-link { color: var(--gold); }
+
+/* ---------- 10.5 Navbar: ชื่อโลโก้เหมือนกันทุกหน้า ----------
+   ซ่อนข้อความเดิมใน HTML (Home / Gallery / Introduce ...) แล้วแสดงชื่อเดียวกันแทน
+   ไม่ต้องแก้ HTML ทีละหน้า — อยากเปลี่ยนชื่อแก้ที่ content ด้านล่าง */
+body .nav-01__logo { font-size: 0; gap: 0; }
+body .nav-01__logo-icon { margin-right: 10px; font-size: 16px; }
+body .nav-01__logo::after {
+  content: "Shiyo Mabaru";
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+body .nav-01__btn--primary { color: #fff; box-shadow: 0 4px 14px rgba(42, 143, 168, 0.3); }
+
+/* ---------- 10.6 ปุ่มเพลงมุมขวาล่าง ---------- */
+body .bgm-btn {
+  background: rgba(8, 12, 36, 0.92);
+  border: 1px solid rgba(243, 213, 138, 0.55);
+  color: var(--gold);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 0 12px rgba(243, 213, 138, 0.25);
+}
+body .bgm-btn.is-playing {
+  animation: none;                      /* เดิมขยับ box-shadow ตลอด = repaint ทุกเฟรม */
+  box-shadow: 0 0 16px rgba(243, 213, 138, 0.45);
+}
+body .bgm-btn.is-off { opacity: 0.75; }
+
+/* ---------- 10.7 ดาวประกายสี่แฉก (นอกจากดาวเม็ดเล็ก) ---------- */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 10px at 12% 22%, #fff, transparent), radial-gradient(10px 1px at 12% 22%, #fff, transparent), radial-gradient(3px 3px at 12% 22%, #fff, transparent),
+    radial-gradient(1px 9px at 28% 70%, #f3d58a, transparent), radial-gradient(9px 1px at 28% 70%, #f3d58a, transparent), radial-gradient(3px 3px at 28% 70%, #f3d58a, transparent),
+    radial-gradient(1px 11px at 47% 12%, #fff, transparent), radial-gradient(11px 1px at 47% 12%, #fff, transparent), radial-gradient(3px 3px at 47% 12%, #fff, transparent),
+    radial-gradient(1px 10px at 63% 55%, #c4b5fd, transparent), radial-gradient(10px 1px at 63% 55%, #c4b5fd, transparent), radial-gradient(3px 3px at 63% 55%, #c4b5fd, transparent),
+    radial-gradient(1px 12px at 81% 28%, #fff, transparent), radial-gradient(12px 1px at 81% 28%, #fff, transparent), radial-gradient(3px 3px at 81% 28%, #fff, transparent),
+    radial-gradient(1px 9px at 92% 78%, #f3d58a, transparent), radial-gradient(9px 1px at 92% 78%, #f3d58a, transparent), radial-gradient(3px 3px at 92% 78%, #f3d58a, transparent);
+  animation: sparkle-pulse 5s ease-in-out -2s infinite alternate;
+}
+@keyframes sparkle-pulse {
+  from { opacity: 0.3; }
+  to   { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html::before { animation: none; opacity: 0.7; }
+}
+
+/* มือถือ: แถบราศีเล็กลงให้พอดีจอ */
+@media (max-width: 600px) {
+  body .home-hero::after,
+  body .gallery-header::after,
+  body .yume-header::after,
+  body .oc-header::after,
+  body .rank-header::after,
+  body .about-page::before { font-size: 0.85rem; letter-spacing: 0.28em; text-indent: 0.28em; }
+}
+
+/* ---------- 11. (ไม่บังคับ) รูปสีน้ำตกแต่ง ----------
+   แปลงรูปเป็น .webp กว้างราว 300–400px (ไม่เกิน ~50 KB) วางที่ public/theme/
+   แล้วเอา comment ออก
+
+body .about-intro-card { position: relative; }
+body .about-intro-card::after {
+  content: "";
+  position: absolute; top: -28px; right: -20px;
+  width: 150px; height: 150px;
+  pointer-events: none;
+  background: url("/theme/moon.webp") center / contain no-repeat;
+}
+---------------------------------------------------- */
